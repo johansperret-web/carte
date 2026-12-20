@@ -157,6 +157,32 @@ const DEGRADE_CALCIUM = 'linear-gradient(to top,'
   + '#57bd30 30%,#70c82f 35%,#89d22e 40%,#a2dd2d 45%,'
   + '#bce72c 50%,#d5f22b 55%,#eefc2a 60%,#f6bf25 70%,'
   + '#fa751e 80%,#ff2b18 90%,#ff2b18 100%)';
+const DEGRADE_K = 'linear-gradient(to top,'
+  + '#ff2b18 0%,#fa751e 10%,#f6bf25 20%,#eefc2a 30%,#d5f22b 35%,'
+  + '#a2dd2d 45%,#70c82f 55%,#3db331 65%,#0b9d33 75%,'
+  + '#02b771 85%,#07f1e6 92%,#3773fc 97%,#5813fc 100%)';
+
+const DEGRADE_Mg = 'linear-gradient(to top,'
+  + '#ff2b18 0%,#fa751e 10%,#f6bf25 20%,#eefc2a 30%,#d5f22b 35%,'
+  + '#a2dd2d 45%,#70c82f 55%,#3db331 65%,#0b9d33 75%,'
+  + '#02b771 85%,#07f1e6 92%,#3773fc 97%,#5813fc 100%)';
+const DEGRADE_Na = 'linear-gradient(to top,'
+  + '#5813fc 0%,#3773fc 3%,#07f1e6 8%,#02b771 15%,'
+  + '#0b9d33 25%,#3db331 35%,#70c82f 45%,#a2dd2d 55%,'
+  + '#d5f22b 65%,#eefc2a 70%,#f6bf25 80%,#fa751e 90%,#ff2b18 100%)';
+const DEGRADE_CECe = 'linear-gradient(to top,'
+  + '#ff2b18 0%,#fa751e 4%,#f6bf25 8%,#eefc2a 12%,#d5f22b 18%,'
+  + '#a2dd2d 28%,#70c82f 40%,#3db331 55%,#0b9d33 70%,'
+  + '#024d4a 85%,#1a2f8f 95%,#5813fc 100%)';
+const DEGRADE_TEXTURE = 'linear-gradient(to top,'
+  + '#ff2b18 0%,#fa751e 8%,#f6bf25 16%,#eefc2a 24%,#d5f22b 30%,'
+  + '#a2dd2d 38%,#70c82f 46%,#3db331 54%,#0b9d33 62%,'
+  + '#02b771 70%,#07f1e6 78%,#16d3fd 84%,#3773fc 90%,'
+  + '#1a3fcf 95%,#0a1a6b 100%)';
+const DEGRADE_SABLE = DEGRADE_TEXTURE;
+const DEGRADE_LIMON = DEGRADE_TEXTURE;
+const DEGRADE_ARGILE = DEGRADE_TEXTURE;
+
 
 // Une ligne par carte raster (PNG transparent).
 // La dernière ligne (fichier:null) sert à ne rien afficher.
@@ -164,8 +190,17 @@ const CARTES = [
   {nom:'pH',        fichier:'ph.png',        unite:'pH',                 min:4, max:9,  pas:1, degrade:DEGRADE_PH},
   {nom:'Calcium',   fichier:'calcium.png',   unite:'Calcium\n(cmol+/kg)', min:0, max:20, pas:5, degrade:DEGRADE_CALCIUM},
   {nom:'Acidité',   fichier:'AE.png',   unite:'Acidité\n(cmol+/kg)', min:0, max:1.5, pas:0.25, degrade:DEGRADE_AE},
-  {nom:'Potassium', fichier:'potassium.png', unite:'Potassium (mg/kg)',  min:0, max:100},
-  {nom:'Magnésium', fichier:'magnesium.png', unite:'Magnésium (mg/kg)',  min:0, max:100},
+{nom:'Potassium',       fichier:'K.png',       unite:'K\n(cmol+/kg)',     min:0,  max:1,   pas:0.2,  degrade:DEGRADE_K},
+{nom:'Magnésium',       fichier:'Mg.png',      unite:'Mg\n(cmol+/kg)',    min:0,  max:10,  pas:1,    degrade:DEGRADE_Mg},
+{nom:'Sodium',          fichier:'Na.png',      unite:'Na\n(cmol+/kg)',    min:0,  max:1,   pas:0.1,  degrade:DEGRADE_Na},
+{nom:'CEC effective',   fichier:'CECe.png',    unite:'CECe\n(cmol+/kg)',  min:0,  max:50,  pas:5,    degrade:DEGRADE_CECe},
+{nom:'Sable',           fichier:'Sable.png',   unite:'Sable\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_SABLE},
+{nom:'Limon',           fichier:'Limon.png',   unite:'Limon\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_LIMON},
+{nom:'Argile',          fichier:'Argile.png',  unite:'Argile\n(%)',       min:0,  max:100, pas:10,   degrade:DEGRADE_ARGILE},
+
+
+
+  
   {nom:'Sans carte', fichier:null}
 ];
 
