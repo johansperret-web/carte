@@ -233,7 +233,8 @@ const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Wo
 const ign = L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
   {maxZoom:23, maxNativeZoom:19});
 
-sat.addTo(map);
+// Fond de carte affiché par défaut au chargement de la page
+ign.addTo(map);
 
 // Photographies aériennes historiques IGN (tuiles WMTS).
 // 'format' est le format demandé en premier ; si une tuile échoue,
@@ -271,7 +272,9 @@ function ligne(type, name, texte, coche, onchange){
   return l;
 }
 
-// Le premier de la liste est celui affiché au départ (il doit correspondre au addTo ci-dessus)
+// Nom du fond affiché par défaut au chargement (doit correspondre au .addTo ci-dessus)
+const FOND_PAR_DEFAUT = 'Satellite IGN (actuel)';
+
 const FONDS = [
   {nom:'Satellite Esri',                 couche:sat},
   {nom:'Satellite IGN (actuel)',         couche:ign},
@@ -289,9 +292,9 @@ PHOTOS.forEach(p => {
   FONDS.splice(FONDS.length - 1, 0, {nom:p.nom, couche:couche});
 });
 
-FONDS.forEach((f, idx) => {
+FONDS.forEach(f => {
   document.getElementById('liste-fonds').appendChild(
-    ligne('radio', 'fond', f.nom, idx === 0, c => {
+    ligne('radio', 'fond', f.nom, f.nom === FOND_PAR_DEFAUT, c => {
       if(!c) return;
       FONDS.forEach(x => map.removeLayer(x.couche));
       f.couche.addTo(map);
