@@ -151,12 +151,19 @@ const DEGRADE_CALCIUM = 'linear-gradient(to top,'
   + '#3db331 50%,#24a832 55%,#0b9d33 60%,#01a44a 65%,#02b771 70%,'
   + '#04cb98 75%,#06debf 80%,#07f1e6 85%,#16d3fd 90%,#3773fc 95%,'
   + '#5813fc 100%)';
+  const DEGRADE_AE = 'linear-gradient(to top,'
+  + '#5813fc 0%,#3773fc 3%,#16d3fd 5%,#07a6d1 7%,'
+  + '#0b7d4a 10%,#0b9d33 15%,#24a832 20%,#3db331 25%,'
+  + '#57bd30 30%,#70c82f 35%,#89d22e 40%,#a2dd2d 45%,'
+  + '#bce72c 50%,#d5f22b 55%,#eefc2a 60%,#f6bf25 70%,'
+  + '#fa751e 80%,#ff2b18 90%,#ff2b18 100%)';
 
 // Une ligne par carte raster (PNG transparent).
 // La dernière ligne (fichier:null) sert à ne rien afficher.
 const CARTES = [
   {nom:'pH',        fichier:'ph.png',        unite:'pH',                 min:4, max:9,  pas:1, degrade:DEGRADE_PH},
   {nom:'Calcium',   fichier:'calcium.png',   unite:'Calcium\n(cmol+/kg)', min:0, max:20, pas:5, degrade:DEGRADE_CALCIUM},
+  {nom:'Acidité',   fichier:'AE.png',   unite:'Acidité\n(cmol+/kg)', min:0, max:1.5, pas:0.25, degrade:DEGRADE_AE},
   {nom:'Potassium', fichier:'potassium.png', unite:'Potassium (mg/kg)',  min:0, max:100},
   {nom:'Magnésium', fichier:'magnesium.png', unite:'Magnésium (mg/kg)',  min:0, max:100},
   {nom:'Sans carte', fichier:null}
