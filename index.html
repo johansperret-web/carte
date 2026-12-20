@@ -303,6 +303,39 @@ FONDS.forEach(f => {
   );
 });
 
+// ---- Étiquettes des arbres (zoom >= ZOOM_MIN_ETIQUETTES) ----
+// (déclaré ici, avant le menu des cartes, car affiche(0) en a besoin dès le chargement)
+const etiquettesArbres = L.layerGroup();
+let coucheArbresRef = null;
+let arbresVisibles = true;
+
+function getNomArbre(props){
+  if(!props) return '';
+  if(CHAMP_NOM_ARBRE && props[CHAMP_NOM_ARBRE] != null){
+    return String(props[CHAMP_NOM_ARBRE]).trim();
+  }
+  const candidats = ['identifi', 'nom', 'name', 'espece', 'type', 'libelle', 'label', 'id'];
+  for(const cle of candidats){
+    const trouve = Object.keys(props).find(k => k.toLowerCase() === cle);
+    if(trouve && props[trouve] != null && String(props[trouve]).trim() !== ''){
+      return String(props[trouve]).trim();
+    }
+  }
+  const premiereValeur = Object.values(props).find(v => v != null && String(v).trim() !== '');
+  return premiereValeur ? String(premiereValeur).trim() : '';
+}
+
+function majEtiquettesArbres(){
+  const zoomOk = map.getZoom() >= ZOOM_MIN_ETIQUETTES;
+  const afficherEtiquettes = zoomOk && arbresVisibles && !carteEstTexture && coucheArbresRef && map.hasLayer(coucheArbresRef);
+  if(afficherEtiquettes){
+    if(!map.hasLayer(etiquettesArbres)) map.addLayer(etiquettesArbres);
+  } else if(map.hasLayer(etiquettesArbres)){
+    map.removeLayer(etiquettesArbres);
+  }
+}
+map.on('zoomend', majEtiquettesArbres);
+
 // ---- Menu déroulant des cartes ----
 const select = document.getElementById('choix');
 CARTES.forEach((c, i) => select.add(new Option(c.nom, i)));
@@ -367,38 +400,6 @@ document.getElementById('op-moins').addEventListener('click', () => {
   majOpacite();
 });
 majOpacite();
-
-// ---- Étiquettes des arbres (zoom >= ZOOM_MIN_ETIQUETTES) ----
-const etiquettesArbres = L.layerGroup();
-let coucheArbresRef = null;
-let arbresVisibles = true;
-
-function getNomArbre(props){
-  if(!props) return '';
-  if(CHAMP_NOM_ARBRE && props[CHAMP_NOM_ARBRE] != null){
-    return String(props[CHAMP_NOM_ARBRE]).trim();
-  }
-  const candidats = ['identifi', 'nom', 'name', 'espece', 'type', 'libelle', 'label', 'id'];
-  for(const cle of candidats){
-    const trouve = Object.keys(props).find(k => k.toLowerCase() === cle);
-    if(trouve && props[trouve] != null && String(props[trouve]).trim() !== ''){
-      return String(props[trouve]).trim();
-    }
-  }
-  const premiereValeur = Object.values(props).find(v => v != null && String(v).trim() !== '');
-  return premiereValeur ? String(premiereValeur).trim() : '';
-}
-
-function majEtiquettesArbres(){
-  const zoomOk = map.getZoom() >= ZOOM_MIN_ETIQUETTES;
-  const afficherEtiquettes = zoomOk && arbresVisibles && !carteEstTexture && coucheArbresRef && map.hasLayer(coucheArbresRef);
-  if(afficherEtiquettes){
-    if(!map.hasLayer(etiquettesArbres)) map.addLayer(etiquettesArbres);
-  } else if(map.hasLayer(etiquettesArbres)){
-    map.removeLayer(etiquettesArbres);
-  }
-}
-map.on('zoomend', majEtiquettesArbres);
 
 // ---- Vecteurs (shapefiles) ----
 VECTEURS.forEach(v => {
