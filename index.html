@@ -301,12 +301,22 @@ FONDS.forEach((f, idx) => {
 });
 
 // ---- Menu déroulant des cartes ----
-
-let carteEstTexture = false;
 const select = document.getElementById('choix');
 CARTES.forEach((c, i) => select.add(new Option(c.nom, i)));
 
 let overlay = null;
+let carteEstTexture = false;
+
+function appliquerVisibiliteVecteurs(){
+  VECTEURS.forEach(v => {
+    if(!v.couche) return;
+    const doitEtreVisible = v.visible && !carteEstTexture;
+    if(doitEtreVisible && !map.hasLayer(v.couche)) map.addLayer(v.couche);
+    if(!doitEtreVisible && map.hasLayer(v.couche)) map.removeLayer(v.couche);
+  });
+  majEtiquettesArbres();
+}
+
 function afficher(i){
   const c = CARTES[i];
   if(overlay){ map.removeLayer(overlay); overlay = null; }
@@ -337,18 +347,6 @@ function afficher(i){
   for(let v = c.max; v >= c.min - 1e-9; v -= pas) vals.push(+v.toFixed(2));
   document.getElementById('lg-vals').innerHTML = vals.map(v => '<span>' + v + '</span>').join('');
 }
-
-function appliquerVisibiliteVecteurs(){
-  VECTEURS.forEach(v => {
-    if(!v.couche) return;
-    const doitEtreVisible = v.visible && !carteEstTexture;
-    if(doitEtreVisible && !map.hasLayer(v.couche)) map.addLayer(v.couche);
-    if(!doitEtreVisible && map.hasLayer(v.couche)) map.removeLayer(v.couche);
-  });
-  majEtiquettesArbres();
-}
-
-  
 select.addEventListener('change', () => { afficher(select.value); select.blur(); });
 afficher(0);
 
@@ -407,7 +405,7 @@ VECTEURS.forEach(v => {
 
   const l = ligne('checkbox', null, v.nom, true, on => {
     v.visible = on;
-    if(v.couche) on ? map.addLayer(v.couche) : map.removeLayer(v.couche);
+    if(v.couche) (on && !carteEstTexture) ? map.addLayer(v.couche) : map.removeLayer(v.couche);
     if(estArbres){
       arbresVisibles = on;
       majEtiquettesArbres();
