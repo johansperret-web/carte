@@ -276,8 +276,9 @@ function ligne(type, name, texte, coche, onchange){
 const FOND_PAR_DEFAUT = 'Satellite IGN (actuel)';
 
 const FONDS = [
-  {nom:'Satellite Esri',                 couche:sat},
+ 
   {nom:'Satellite IGN (actuel)',         couche:ign},
+  {nom:'Satellite Esri',                 couche:sat},
   {nom:'IGN 1950-1965 (noir et blanc)',  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965', 'image/png')},
   {nom:'IGN 2000-2005',                  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS2000-2005', 'image/jpeg')},
   {nom:'IGN 2006-2010',                  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS2006-2010', 'image/jpeg')},
