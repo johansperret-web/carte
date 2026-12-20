@@ -182,7 +182,21 @@ const DEGRADE_TEXTURE = 'linear-gradient(to top,'
 const DEGRADE_SABLE = DEGRADE_TEXTURE;
 const DEGRADE_LIMON = DEGRADE_TEXTURE;
 const DEGRADE_ARGILE = DEGRADE_TEXTURE;
+const DEGRADE_P = 'linear-gradient(to top,'
+  + '#ff2b18 0%,#fa751e 8%,#f6bf25 16%,#eefc2a 24%,#d5f22b 30%,'
+  + '#a2dd2d 38%,#70c82f 46%,#3db331 55%,#0b9d33 65%,'
+  + '#02b771 75%,#07f1e6 85%,#2a8cff 93%,#3c5cff 100%)';
 
+const DEGRADE_FE = 'linear-gradient(to top,'
+  + '#ff2b18 0%,#fa751e 8%,#f6bf25 16%,#eefc2a 22%,#d5f22b 28%,'
+  + '#a2dd2d 35%,#70c82f 43%,#3db331 52%,#0b9d33 62%,'
+  + '#02b771 72%,#07f1e6 82%,#2a8cff 92%,#3c5cff 100%)';
+
+const DEGRADE_CU = 'linear-gradient(to top,'
+  + '#ff2b18 0%,#eefc2a 5%,#d5f22b 10%,#a2dd2d 20%,#89d22e 28%,'
+  + '#70c82f 35%,#57bd30 42%,#3db331 50%,#24a832 58%,'
+  + '#0b9d33 65%,#9fe8d8 75%,#bfe9f5 82%,#8cb8ff 90%,'
+  + '#5a6ef5 95%,#3a2fcf 100%)';
 
 // Une ligne par carte raster (PNG transparent).
 // La dernière ligne (fichier:null) sert à ne rien afficher.
@@ -198,7 +212,9 @@ const CARTES = [
 {nom:'Limon',           fichier:'Limon.png',   unite:'Limon\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_LIMON},
 {nom:'Argile',          fichier:'Argile.png',  unite:'Argile\n(%)',       min:0,  max:100, pas:10,   degrade:DEGRADE_ARGILE},
 {nom:'Texture',          fichier:'Texture.png'},
- 
+ {nom:'Phosphore', fichier:'P.png',  unite:'P\n(mg/kg)',  min:0, max:75,  pas:10, degrade:DEGRADE_P},
+{nom:'Fer',       fichier:'Fe.png', unite:'Fe\n(mg/kg)', min:0, max:200, pas:20, degrade:DEGRADE_FE},
+{nom:'Cuivre',    fichier:'Cu.png', unite:'Cu\n(mg/kg)', min:0, max:42,  pas:10, degrade:DEGRADE_CU},
   {nom:'Sans carte', fichier:null}
 ];
 
