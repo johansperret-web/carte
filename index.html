@@ -301,6 +301,8 @@ FONDS.forEach((f, idx) => {
 });
 
 // ---- Menu déroulant des cartes ----
+
+let carteEstTexture = false;
 const select = document.getElementById('choix');
 CARTES.forEach((c, i) => select.add(new Option(c.nom, i)));
 
@@ -309,15 +311,24 @@ function afficher(i){
   const c = CARTES[i];
   if(overlay){ map.removeLayer(overlay); overlay = null; }
 
+  carteEstTexture = (c.nom === 'Texture');
+  appliquerVisibiliteVecteurs();
+
   const legende = document.getElementById('legende');
+
   if(!c.fichier){            // "Sans carte" : rien à afficher
     legende.style.display = 'none';
     return;
   }
-  legende.style.display = '';
 
   overlay = L.imageOverlay(c.fichier, c.bounds || bounds, {opacity:opacite, pane:'raster'}).addTo(map);
 
+  if(carteEstTexture){       // carte Texture : pas de légende, pas de terrasses, pas d'arbres
+    legende.style.display = 'none';
+    return;
+  }
+
+  legende.style.display = '';
   document.getElementById('lg-nom').textContent = c.unite;
   document.getElementById('lg-barre').style.background = c.degrade || DEGRADE_DEFAUT;
 
@@ -326,6 +337,18 @@ function afficher(i){
   for(let v = c.max; v >= c.min - 1e-9; v -= pas) vals.push(+v.toFixed(2));
   document.getElementById('lg-vals').innerHTML = vals.map(v => '<span>' + v + '</span>').join('');
 }
+
+function appliquerVisibiliteVecteurs(){
+  VECTEURS.forEach(v => {
+    if(!v.couche) return;
+    const doitEtreVisible = v.visible && !carteEstTexture;
+    if(doitEtreVisible && !map.hasLayer(v.couche)) map.addLayer(v.couche);
+    if(!doitEtreVisible && map.hasLayer(v.couche)) map.removeLayer(v.couche);
+  });
+  majEtiquettesArbres();
+}
+
+  
 select.addEventListener('change', () => { afficher(select.value); select.blur(); });
 afficher(0);
 
@@ -367,7 +390,7 @@ function getNomArbre(props){
 
 function majEtiquettesArbres(){
   const zoomOk = map.getZoom() >= ZOOM_MIN_ETIQUETTES;
-  const afficherEtiquettes = zoomOk && arbresVisibles && coucheArbresRef && map.hasLayer(coucheArbresRef);
+  const afficherEtiquettes = zoomOk && arbresVisibles && !carteEstTexture && coucheArbresRef && map.hasLayer(coucheArbresRef);
   if(afficherEtiquettes){
     if(!map.hasLayer(etiquettesArbres)) map.addLayer(etiquettesArbres);
   } else if(map.hasLayer(etiquettesArbres)){
@@ -432,7 +455,7 @@ VECTEURS.forEach(v => {
       });
 
       if(estArbres) coucheArbresRef = v.couche;
-      if(v.visible) v.couche.addTo(map);
+      if(v.visible && !carteEstTexture) v.couche.addTo(map);
       if(estArbres) majEtiquettesArbres();
     })
     .catch(err => {
