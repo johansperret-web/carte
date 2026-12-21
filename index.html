@@ -219,23 +219,27 @@ const DEGRADE_MO = DEGRADE_N;
 // La dernière ligne (fichier:null) sert à ne rien afficher.
 const CARTES = [
   {nom:'pH',        fichier:'ph.png',        unite:'pH',                 min:4, max:9,  pas:1, degrade:DEGRADE_PH},
+ {nom:'Matière organique', fichier:'MO.png', unite:'MO\n(%)', min:0, max:10, pas:1, degrade:DEGRADE_MO},
   {nom:'Calcium',   fichier:'calcium.png',   unite:'Calcium\n(cmol+/kg)', min:0, max:20, pas:5, degrade:DEGRADE_CALCIUM},
-  {nom:'Acidité',   fichier:'AE.png',   unite:'Acidité\n(cmol+/kg)', min:0, max:1.5, pas:0.25, degrade:DEGRADE_AE},
+ {nom:'Magnésium',       fichier:'Mg.png',      unite:'Mg\n(cmol+/kg)',    min:0,  max:10,  pas:1,    degrade:DEGRADE_Mg},
+  
 {nom:'Potassium',       fichier:'K.png',       unite:'K\n(cmol+/kg)',     min:0,  max:1,   pas:0.2,  degrade:DEGRADE_K},
-{nom:'Magnésium',       fichier:'Mg.png',      unite:'Mg\n(cmol+/kg)',    min:0,  max:10,  pas:1,    degrade:DEGRADE_Mg},
-{nom:'Sodium',          fichier:'Na.png',      unite:'Na\n(cmol+/kg)',    min:0,  max:1,   pas:0.1,  degrade:DEGRADE_Na},
-{nom:'CEC effective',   fichier:'CEC.png',    unite:'CECe\n(cmol+/kg)',  min:0,  max:50,  pas:5,    degrade:DEGRADE_CECe},
-{nom:'Sable',           fichier:'Sable.png',   unite:'Sable\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_SABLE},
-{nom:'Limon',           fichier:'Limon.png',   unite:'Limon\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_LIMON},
-{nom:'Argile',          fichier:'Argile.png',  unite:'Argile\n(%)',       min:0,  max:100, pas:10,   degrade:DEGRADE_ARGILE},
-{nom:'Texture',          fichier:'Texture.png'},
  {nom:'Phosphore', fichier:'P.png',  unite:'P\n(mg/kg)',  min:0, max:75,  pas:10, degrade:DEGRADE_P},
+{nom:'Azote',     fichier:'N.png',  unite:'N\n(%)',      min:0, max:2,   pas:0.25, degrade:DEGRADE_N},
+  
 {nom:'Fer',       fichier:'Fe.png', unite:'Fe\n(mg/kg)', min:0, max:200, pas:20, degrade:DEGRADE_FE},
 {nom:'Cuivre',    fichier:'Cu.png', unite:'Cu\n(mg/kg)', min:0, max:42,  pas:10, degrade:DEGRADE_CU},
   {nom:'Zinc',      fichier:'Zn.png', unite:'Zn\n(mg/kg)', min:0, max:15,  pas:3,   degrade:DEGRADE_ZN},
 {nom:'Manganèse', fichier:'Mn.png', unite:'Mn\n(mg/kg)', min:0, max:200, pas:25,  degrade:DEGRADE_MN},
-{nom:'Azote',     fichier:'N.png',  unite:'N\n(%)',      min:0, max:2,   pas:0.25, degrade:DEGRADE_N},
-{nom:'Matière organique', fichier:'MO.png', unite:'MO\n(%)', min:0, max:10, pas:1, degrade:DEGRADE_MO},
+
+{nom:'Sodium',          fichier:'Na.png',      unite:'Na\n(cmol+/kg)',    min:0,  max:1,   pas:0.1,  degrade:DEGRADE_Na},
+{nom:'Acidité Echangeable',   fichier:'AE.png',   unite:'Acidité\n(cmol+/kg)', min:0, max:1.5, pas:0.25, degrade:DEGRADE_AE},
+  {nom:'CEC effective',   fichier:'CEC.png',    unite:'CECe\n(cmol+/kg)',  min:0,  max:50,  pas:5,    degrade:DEGRADE_CECe},
+{nom:'Sable',           fichier:'Sable.png',   unite:'Sable\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_SABLE},
+{nom:'Limon',           fichier:'Limon.png',   unite:'Limon\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_LIMON},
+{nom:'Argile',          fichier:'Argile.png',  unite:'Argile\n(%)',       min:0,  max:100, pas:10,   degrade:DEGRADE_ARGILE},
+{nom:'Texture',          fichier:'Texture.png'},
+
   {nom:'Sans carte', fichier:null}
 ];
 
