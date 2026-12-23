@@ -211,7 +211,12 @@ const DEGRADE_N = 'linear-gradient(to top,'
   + '#7fae3e 60%,#4c9b5a 70%,#1e9a7e 80%,#0f7f6e 88%,#0a4a3a 100%)';
 const DEGRADE_MO = DEGRADE_N;
 
-
+const DEGRADE_CA_MG = 'linear-gradient(to top,'
+  + '#1a1aad 0%,#1a4fad 8%,#0b6e5c 16%,#0b8f3d 26%,#1aa83d 36%,'
+  + '#3dbf3d 46%,#8fd93d 56%,#e8f23d 66%,#f2cf2b 74%,#f6a01e 82%,'
+  + '#f6711e 90%,#ff3d18 96%,#ff1a1a 100%)';
+const DEGRADE_CA_K = DEGRADE_CA_MG;
+const DEGRADE_CA_MG_K = DEGRADE_CA_MG;
 
 
   
@@ -235,7 +240,10 @@ const CARTES = [
 {nom:'Sodium',          fichier:'Na.png',      unite:'Na\n(cmol+/kg)',    min:0,  max:1,   pas:0.1,  degrade:DEGRADE_Na},
 {nom:'Acidité Echangeable',   fichier:'AE.png',   unite:'Acidité\n(cmol+/kg)', min:0, max:1.5, pas:0.25, degrade:DEGRADE_AE},
   {nom:'CEC effective',   fichier:'CEC.png',    unite:'CECe\n(cmol+/kg)',  min:0,  max:50,  pas:5,    degrade:DEGRADE_CECe},
-{nom:'Sable',           fichier:'Sable.png',   unite:'Sable\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_SABLE},
+{nom:'Ca/Mg',        fichier:'Ca_Mg.png',   unite:'Ca/Mg',       min:0, max:8,  pas:1,  degrade:DEGRADE_CA_MG},
+{nom:'Ca/K',         fichier:'Ca_K.png',    unite:'Ca/K',        min:0, max:40, pas:5,  degrade:DEGRADE_CA_K},
+{nom:'(Ca+Mg)/K',    fichier:'Ca_Mg_K.png',  unite:'(Ca+Mg)/K',   min:0, max:60, pas:10, degrade:DEGRADE_CA_MG_K},
+  {nom:'Sable',           fichier:'Sable.png',   unite:'Sable\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_SABLE},
 {nom:'Limon',           fichier:'Limon.png',   unite:'Limon\n(%)',        min:0,  max:100, pas:10,   degrade:DEGRADE_LIMON},
 {nom:'Argile',          fichier:'Argile.png',  unite:'Argile\n(%)',       min:0,  max:100, pas:10,   degrade:DEGRADE_ARGILE},
 {nom:'Texture',          fichier:'Texture.png'},
