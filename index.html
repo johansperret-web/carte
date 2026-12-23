@@ -518,9 +518,9 @@ VECTEURS.forEach(v => {
 });
 
 // ---- Plan IGN J+1 (routes, bâti, toponymie), superposé en transparence sur le fond choisi ----
-const planJ1 = orthoIGN('GEOGRAPHICALGRIDSYSTEMS.MAPS.BDUNI.J1', 'image/png', {pane:'planj1', opacity:0.6});
+const planJ1 = orthoIGN('GEOGRAPHICALGRIDSYSTEMS.MAPS.BDUNI.J1', 'image/png', {pane:'planj1', opacity:0.8});
 document.getElementById('liste-couches').appendChild(
-  ligne('checkbox', null, 'Plan IGN J+1 (routes)', false,
+  ligne('checkbox', null, 'Routes', false,
     on => on ? map.addLayer(planJ1) : map.removeLayer(planJ1))
 );
 
