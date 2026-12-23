@@ -268,13 +268,7 @@ map.createPane('cadastre');
 map.getPane('cadastre').style.zIndex = 300;
 
 // Fonds de carte
-//const plan = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:23, maxNativeZoom:19});
-{nom:'Routes', couche:plan}
-// après
-{nom:'Plan IGN J+1', couche:orthoIGN('GEOGRAPHICALGRIDSYSTEMS.MAPS.BDUNI.J1', 'image/png')}
-  
-  
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
   {maxZoom:23, maxNativeZoom:19});
 const ign = L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
   {maxZoom:23, maxNativeZoom:19});
@@ -330,7 +324,7 @@ const FONDS = [
    {nom:'IGN 2006-2010',                  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS2006-2010', 'image/jpeg')},
  {nom:'IGN 2000-2005',                  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS2000-2005', 'image/jpeg')},
   {nom:'IGN 1950-1965 (noir et blanc)',  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965', 'image/png')},
-    {nom:'Routes',                           couche:plan}
+    {nom:'Plan IGN J+1',                    couche:orthoIGN('GEOGRAPHICALGRIDSYSTEMS.MAPS.BDUNI.J1', 'image/png')}
 ];
 
 // Photos anciennes calées : ajoutées à la liste des fonds, juste avant "Plan"
@@ -409,23 +403,17 @@ function afficher(i){
 
   const legende = document.getElementById('legende');
 
-if(!c.fichier){
-  legende.style.display = 'none';
-  VECTEURS.forEach(v => {
-    v.visible = false;                      // l'état interne passe à "invisible"
-    if(v.ligne) v.ligne.input.checked = false;  // la case se décoche visuellement
-  });
-  arbresVisibles = false;                   // pour que les étiquettes des arbres restent cachées aussi
-  appliquerVisibiliteVecteurs();             // applique le masquage sur la carte
-  return;
-}
+  if(!c.fichier){            // "Sans carte" : rien à afficher, et Terrasses/Arbres décochées
+    legende.style.display = 'none';
+    VECTEURS.forEach(v => {
+      v.visible = false;
+      if(v.ligne) v.ligne.input.checked = false;
+    });
+    arbresVisibles = false;
+    appliquerVisibiliteVecteurs();
+    return;
+  }
 
-
-
-
-
-
-  
   overlay = L.imageOverlay(c.fichier, c.bounds || bounds, {opacity:opacite, pane:'raster'}).addTo(map);
 
   if(carteEstTexture){       // carte Texture : pas de légende, pas de terrasses, pas d'arbres
@@ -464,10 +452,8 @@ majOpacite();
 VECTEURS.forEach(v => {
   v.couche = null;
   v.visible = true;
-  
   const estArbres = v.fichier.toLowerCase().includes('arbre');
-const l = ligne('checkbox', null, v.nom, true, on => { ... });
-v.ligne = l;   // <-- ajouté : garde une référence pour pouvoir la décocher plus tard
+
   const l = ligne('checkbox', null, v.nom, true, on => {
     v.visible = on;
     if(v.couche) (on && !carteEstTexture) ? map.addLayer(v.couche) : map.removeLayer(v.couche);
@@ -476,6 +462,7 @@ v.ligne = l;   // <-- ajouté : garde une référence pour pouvoir la décocher 
       majEtiquettesArbres();
     }
   });
+  v.ligne = l;
   document.getElementById('liste-couches').appendChild(l);
 
   fetch(v.fichier)
