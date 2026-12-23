@@ -108,7 +108,7 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh}
   <div id="panneau">
     <h4>Fond de carte</h4><div id="liste-fonds"></div>
     <h4>Éléments sur la carte</h4><div id="liste-couches"></div>
-    <div class="credits">Fonds : Esri, Maxar, Earthstar Geographics · Photographies aériennes et cadastre © IGN/Géoplateforme · PVA 1982 © IGN · © OpenStreetMap contributors · Leaflet</div>
+    <div class="credits">Fonds : Esri, Maxar, Earthstar Geographics · Photographies aériennes, Plan IGN et cadastre © IGN/Géoplateforme · PVA 1982 © IGN · © OpenStreetMap contributors · Leaflet</div>
   </div>
 
   <div id="legende">
@@ -259,11 +259,13 @@ const PAS_OPACITE = 0.1;
 // Pas de boutons de zoom : on zoome avec deux doigts (ou la molette sur ordinateur)
 const map = L.map('map', {maxZoom:23, attributionControl:false, zoomControl:false}).fitBounds(bounds);
 
-// Niveaux d'affichage : photos anciennes (200) < cartes de sol (250) < cadastre (300) < vecteurs (400)
+// Niveaux d'affichage : photos anciennes (200) < cartes de sol (250) < Plan IGN J+1 (260) < cadastre (300) < vecteurs (400)
 map.createPane('fond1982');
 map.getPane('fond1982').style.zIndex = 200;
 map.createPane('raster');
 map.getPane('raster').style.zIndex = 250;
+map.createPane('planj1');
+map.getPane('planj1').style.zIndex = 260;
 map.createPane('cadastre');
 map.getPane('cadastre').style.zIndex = 300;
 
@@ -279,11 +281,11 @@ ign.addTo(map);
 // Photographies aériennes historiques IGN (tuiles WMTS).
 // 'format' est le format demandé en premier ; si une tuile échoue,
 // la page réessaie automatiquement dans l'autre format (PNG <-> JPEG).
-function orthoIGN(couche, format){
+function orthoIGN(couche, format, opts){
   const autre = format === 'image/png' ? 'image/jpeg' : 'image/png';
   const url = fmt => 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=' + couche +
     '&STYLE=normal&FORMAT=' + fmt + '&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
-  const lay = L.tileLayer(url(format), {maxZoom:23, maxNativeZoom:18});
+  const lay = L.tileLayer(url(format), Object.assign({maxZoom:23, maxNativeZoom:18}, opts));
   const dejaEssaye = {};
   lay.on('tileerror', e => {
     const cle = e.coords.z + '/' + e.coords.x + '/' + e.coords.y;
@@ -323,8 +325,7 @@ const FONDS = [
   {nom:'IGN 2011-2015',                  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS2011-2015', 'image/jpeg')},
    {nom:'IGN 2006-2010',                  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS2006-2010', 'image/jpeg')},
  {nom:'IGN 2000-2005',                  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS2000-2005', 'image/jpeg')},
-  {nom:'IGN 1950-1965 (noir et blanc)',  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965', 'image/png')},
-    {nom:'Plan IGN J+1',                    couche:orthoIGN('GEOGRAPHICALGRIDSYSTEMS.MAPS.BDUNI.J1', 'image/png')}
+  {nom:'IGN 1950-1965 (noir et blanc)',  couche:orthoIGN('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965', 'image/png')}
 ];
 
 // Photos anciennes calées : ajoutées à la liste des fonds, juste avant "Plan"
@@ -515,6 +516,13 @@ VECTEURS.forEach(v => {
       l.append(' (indisponible)');
     });
 });
+
+// ---- Plan IGN J+1 (routes, bâti, toponymie), superposé en transparence sur le fond choisi ----
+const planJ1 = orthoIGN('GEOGRAPHICALGRIDSYSTEMS.MAPS.BDUNI.J1', 'image/png', {pane:'planj1', opacity:0.6});
+document.getElementById('liste-couches').appendChild(
+  ligne('checkbox', null, 'Plan IGN J+1 (routes)', false,
+    on => on ? map.addLayer(planJ1) : map.removeLayer(planJ1))
+);
 
 // ---- Cadastre IGN (parcelles), case décochée au départ ----
 const cadastre = L.tileLayer.wms('https://data.geopf.fr/wms-r/wms', {
